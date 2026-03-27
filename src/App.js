@@ -1,458 +1,204 @@
-// import { useState } from 'react';
-
-// export default function MyApp() {
-//   const [count, setCount] = useState(0);
-
-//   function handleClick() {
-//     setCount(count + 2);
-//   }
-
-//   return (
-//     <div style={{ textAlign: 'center', marginTop: '50px', backgroundColor: '#84d4e4', padding: '20px', borderRadius: '10px' }}>
-//       <h1>Салам, React дүйнөсү!</h1>
-//       <p>Бул менин биринчи баскычым:</p>
-//       <button onClick={handleClick} style={{ padding: '10px 20px', fontSize: '16px' }}>
-//         Басылды {count} жолу
-//       </button>
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-// import { useState } from 'react';
-
-// export default function MyApp() {
-//   // 'count' - бул сан, 'setCount' - санды өзгөртүүчү функция
-//   const [count, setCount] = useState(0);
-
-//   function handleClick() {
-//     setCount(count + 1);
-//   }
-
-//   return (
-//     <div style={{ textAlign: 'center', marginTop: '50px', fontFamily: 'Arial' }}>
-      
-//       {/* Шарттуу билдирүү: эгер count 10дон чоң болсо текст өзгөрөт */}
-//       <h1>
-//         {count > 10 ? "Сиз азаматсыз! 🚀" : "Салам, React дүйнөсү!"}
-//       </h1>
-
-//       <p>Төмөнкү баскычты 10 жолудан ашык басып көрүңүз:</p>
-
-//       <button 
-//         onClick={handleClick} 
-//         style={{ 
-//           padding: '15px 30px', 
-//           fontSize: '18px', 
-//           cursor: 'pointer',
-//           borderRadius: '10px',
-//           border: 'none',
-//           // Түсү 'hotpink' кылып өзгөртүлдү
-//           backgroundColor: 'hotpink', 
-//           color: 'white',
-//           fontWeight: 'bold'
-//         }}
-//       >
-//         Басылды {count} жолу
-//       </button>
-
-//       {/* Кошумча: эгер сан 20дан ашса, дагы бир билдирүү чыгат */}
-//       {count > 20 && <p style={{ color: 'green', marginTop: '20px' }}>Сиз абдан чыдамкай экенсиз! 😊</p>}
-      
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-
-
-
-// import { useState, useEffect } from 'react';
-
-// // 1. Бул "FoodItem" деген өзүнчө компонент. Бул жерде PROPS колдонулат.
-// // 'name' жана 'price' деген маалыматтар ата-компоненттен келет.
-// function FoodItem({ name, price }) {
-//   return (
-//     <div style={{
-//       border: '1px solid #ddd',
-//       padding: '10px',
-//       margin: '10px auto',
-//       width: '200px',
-//       borderRadius: '8px',
-//       backgroundColor: '#f9f9f9'
-//     }}>
-//       <h3>{name}</h3>
-//       <p>Баасы: <b>{price} сом</b></p>
-//     </div>
-//   );
-// }
-
-// export default function App() {
-//   // 2. STATE - Тамактардын тизмесин сактайбыз
-//   const [foods, setFoods] = useState([]);
-//   const [loading, setLoading] = useState(true);
-
-//   // 3. EFFECT - Бул жерде "интернеттен маалымат алып жаткандай" эффект түзөбүз
-//   useEffect(() => {
-//     // 2 секунддан кийин маалыматтарды тизмеге кошобуз
-//     const timer = setTimeout(() => {
-//       setFoods([
-//         { id: 1, name: 'Плов', price: 250 },
-//         { id: 2, name: 'Лагман', price: 220 },
-//         { id: 3, name: 'Манты', price: 280 },
-//         { id: 4, name: 'Шорпо', price: 200 }
-//       ]);
-//       setLoading(false); // Жүктөө бүттү
-//     }, 2000);
-
-//     return () => clearTimeout(timer); // Тазалоо функциясы
-//   }, []);
-
-//   return (
-//     <div style={{ textAlign: 'center', fontFamily: 'Arial', marginTop: '40px' }}>
-//       <h1>Меню 🍽️</h1>
-      
-//       {/* Шарттуу көрсөтүү (Loading) */}
-//       {loading ? (
-//         <p>Маалыматтар жүктөлүп жатат... күтө туруңуз...</p>
-//       ) : (
-//         <div>
-//           <p>Биздин тамактардын тизмеси:</p>
-          
-//           {/* 4. LISTS - map() функциясы менен тизмени чыгарабыз */}
-//           {foods.map((food) => (
-//             <FoodItem 
-//               key={food.id} 
-//               name={food.name} 
-//               price={food.price} 
-//             />
-//           ))}
-//         </div>
-//       )}
-
-//       <button onClick={() => alert('Заказ кабыл алынды!')} style={{ marginTop: '20px', padding: '10px 20px', cursor: 'pointer' }}>
-//         Заказ берүү
-//       </button>
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import { useState } from 'react';
-
-// // Тамактын компоненти (Props колдонулат)
-// function FoodItem({ name, price }) {
-//   return (
-//     <div style={{
-//       border: '1px solid #ddd',
-//       padding: '10px',
-//       margin: '10px auto',
-//       width: '250px',
-//       borderRadius: '8px',
-//       backgroundColor: '#fff',
-//       display: 'flex',
-//       justifyContent: 'space-between'
-//     }}>
-//       <span><b>{name}</b></span>
-//       <span style={{ color: 'green' }}>{price} сом</span>
-//     </div>
-//   );
-// }
-
-// export default function App() {
-//   // 1. STATE - Тамактардын тизмеси
-//   const [foods, setFoods] = useState([
-//     { id: 1, name: 'Плов', price: 250 },
-//     { id: 2, name: 'Лагман', price: 220 }
-//   ]);
-
-//   // 2. STATE - Инпуттардагы текстти сактоо үчүн
-//   const [newName, setNewName] = useState('');
-//   const [newPrice, setNewPrice] = useState('');
-
-//   // 3. Жаңы тамак кошуу функциясы
-//   const addFood = (e) => {
-//     e.preventDefault(); // Баракча жаңыланып кетпеши үчүн
-//     if (newName === '' || newPrice === '') return; // Бош болсо кошпойт
-
-//     const newFood = {
-//       id: Date.now(), // Уникалдуу ID түзүү
-//       name: newName,
-//       price: newPrice
-//     };
-
-//     setFoods([...foods, newFood]); // Эски тизмеге жаңысын кошуу
-//     setNewName(''); // Инпутту тазалоо
-//     setNewPrice(''); // Инпутту тазалоо
-//   };
-
-//   return (
-//     <div style={{ textAlign: 'center', fontFamily: 'Arial', marginTop: '40px', backgroundColor: '#f0f2f5', minHeight: '100vh', padding: '20px' }}>
-//       <h1>Ашкана Менюсу 🍲</h1>
-
-//       {/* ФОРМА - Жаңы тамак кошуу үчүн */}
-//       <form onSubmit={addFood} style={{ marginBottom: '30px', backgroundColor: '#fff', padding: '20px', borderRadius: '10px', display: 'inline-block', boxShadow: '0 2px 5px rgba(0,0,0,0.1)' }}>
-//         <h3>Жаңы тамак кошуу</h3>
-//         <input 
-//           type="text" 
-//           placeholder="Тамактын аты" 
-//           value={newName}
-//           onChange={(e) => setNewName(e.target.value)}
-//           style={{ padding: '8px', marginRight: '10px', borderRadius: '5px', border: '1px solid #ccc' }}
-//         />
-//         <input 
-//           type="number" 
-//           placeholder="Баасы" 
-//           value={newPrice}
-//           onChange={(e) => setNewPrice(e.target.value)}
-//           style={{ padding: '8px', marginRight: '10px', borderRadius: '5px', border: '1px solid #ccc', width: '80px' }}
-//         />
-//         <button type="submit" style={{ padding: '8px 15px', backgroundColor: '#28a745', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>
-//           Кошуу
-//         </button>
-//       </form>
-
-//       {/* ТИЗМЕ - map() функциясы */}
-//       <div>
-//         {foods.map((food) => (
-//           <FoodItem key={food.id} name={food.name} price={food.price} />
-//         ))}
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-
-
-
-// import { useState } from 'react';
-
-// // Тамактын компоненти (Бул жерде onDelete функциясы PROPS катары берилет)
-// function FoodItem({ id, name, price, onDelete }) {
-//   return (
-//     <div style={{
-//       border: '1px solid #ddd',
-//       padding: '12px',
-//       margin: '10px auto',
-//       width: '300px',
-//       borderRadius: '8px',
-//       backgroundColor: '#fff',
-//       display: 'flex',
-//       justifyContent: 'space-between',
-//       alignItems: 'center',
-//       boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-//     }}>
-//       <div>
-//         <b>{name}</b> — <span style={{ color: 'green' }}>{price} сом</span>
-//       </div>
-      
-//       {/* Өчүрүү баскычы */}
-//       <button 
-//         onClick={() => onDelete(id)} 
-//         style={{ 
-//           backgroundColor: '#ff4d4f', 
-//           color: 'white', 
-//           border: 'none', 
-//           borderRadius: '4px', 
-//           padding: '5px 10px', 
-//           cursor: 'pointer' 
-//         }}
-//       >
-//         Өчүрүү
-//       </button>
-//     </div>
-//   );
-// }
-
-// export default function App() {
-//   const [foods, setFoods] = useState([
-//     { id: 1, name: 'Плов', price: 250 },
-//     { id: 2, name: 'Лагман', price: 220 },
-//     { id: 3, name: 'Манты', price: 280 }
-//   ]);
-
-//   const [newName, setNewName] = useState('');
-//   const [newPrice, setNewPrice] = useState('');
-
-//   // 1. Кошуу функциясы
-//   const addFood = (e) => {
-//     e.preventDefault();
-//     if (!newName || !newPrice) return;
-
-//     const newFood = {
-//       id: Date.now(),
-//       name: newName,
-//       price: newPrice
-//     };
-
-//     setFoods([...foods, newFood]);
-//     setNewName('');
-//     setNewPrice('');
-//   };
-
-//   // 2. Өчүрүү функциясы (FILTER колдонулат)
-//   const deleteFood = (id) => {
-//     // Тизмеден ошол IDге тең эмес элементтерди гана калтырабыз
-//     const updatedFoods = foods.filter(food => food.id !== id);
-//     setFoods(updatedFoods);
-//   };
-
-//   return (
-//     <div style={{ textAlign: 'center', fontFamily: 'Arial', marginTop: '40px', backgroundColor: '#f0f2f5', minHeight: '100vh', padding: '20px' }}>
-//       <h1>Ашкана Менюсу 🍲</h1>
-
-//       <form onSubmit={addFood} style={{ marginBottom: '30px', backgroundColor: '#fff', padding: '20px', borderRadius: '10px', display: 'inline-block', boxShadow: '0 2px 5px rgba(0,0,0,0.1)' }}>
-//         <h3>Жаңы тамак кошуу</h3>
-//         <input 
-//           type="text" 
-//           placeholder="Тамактын аты" 
-//           value={newName}
-//           onChange={(e) => setNewName(e.target.value)}
-//           style={{ padding: '8px', marginRight: '10px', borderRadius: '5px', border: '1px solid #ccc' }}
-//         />
-//         <input 
-//           type="number" 
-//           placeholder="Баасы" 
-//           value={newPrice}
-//           onChange={(e) => setNewPrice(e.target.value)}
-//           style={{ padding: '8px', marginRight: '10px', borderRadius: '5px', border: '1px solid #ccc', width: '80px' }}
-//         />
-//         <button type="submit" style={{ padding: '8px 15px', backgroundColor: '#28a745', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>
-//           Кошуу
-//         </button>
-//       </form>
-
-//       <div>
-//         {foods.length === 0 ? <p>Тизме бош, тамак кошуңуз!</p> : (
-//           foods.map((food) => (
-//             <FoodItem 
-//               key={food.id} 
-//               id={food.id} 
-//               name={food.name} 
-//               price={food.price} 
-//               onDelete={deleteFood} // Функцияны ПРОПС катары берип жатабыз
-//             />
-//           ))
-//         )}
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-import { useState } from 'react';
-
-function FoodItem({ id, name, price, onDelete }) {
-  return (
-    <div className="food-card">
-      <div className="food-info">
-        <span className="food-name">{name}</span>
-        <span className="food-price">{price} сом</span>
-      </div>
-      <button className="delete-btn" onClick={() => onDelete(id)}>Өчүрүү</button>
-    </div>
-  );
-}
+import { useState, useEffect } from 'react';
 
 export default function App() {
-  const [foods, setFoods] = useState([
-    { id: 1, name: 'Плов', price: 250 },
-    { id: 2, name: 'Лагман', price: 220 }
-  ]);
+  // БУЛ ЖЕРГЕ ӨЗҮҢҮЗДҮН ФОНДУН ССЫЛКАСЫН КОЮҢУЗ:
+  const backgroundImageURL = "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1500";
+
+  const [foods, setFoods] = useState(() => {
+    const saved = localStorage.getItem('myFoods');
+    return saved ? JSON.parse(saved) : [
+      { id: 1, name: "Той Плов", price: 280, category: "Негизги тамактар", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=400" },
+      { id: 2, name: "Чизбургер", price: 220, category: "Фастфуд", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=400" }
+    ];
+  });
+
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [cart, setCart] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("Баары");
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [orderStatus, setOrderStatus] = useState("");
+  const [quantities, setQuantities] = useState({});
+
   const [newName, setNewName] = useState('');
   const [newPrice, setNewPrice] = useState('');
+  const [newImg, setNewImg] = useState('');
+  const [newCat, setNewCat] = useState('Негизги тамактар');
+
+  const [customerName, setCustomerName] = useState('');
+  const [address, setAddress] = useState('');
+
+  useEffect(() => {
+    localStorage.setItem('myFoods', JSON.stringify(foods));
+  }, [foods]);
 
   const addFood = (e) => {
     e.preventDefault();
-    if (!newName || !newPrice) return;
-    setFoods([...foods, { id: Date.now(), name: newName, price: newPrice }]);
-    setNewName('');
-    setNewPrice('');
+    if (!newName || !newPrice) return alert("Маалыматтарды толтуруңуз!");
+    setFoods([...foods, { id: Date.now(), name: newName, price: Number(newPrice), category: newCat, img: newImg || "https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=300" }]);
+    setNewName(''); setNewPrice(''); setNewImg('');
   };
 
-  const deleteFood = (id) => {
-    setFoods(foods.filter(food => food.id !== id));
+  const handleQtyChange = (id, delta) => {
+    setQuantities(prev => ({ ...prev, [id]: Math.max(1, (prev[id] || 1) + delta) }));
+  };
+
+  const addToCart = (food) => {
+    const qty = quantities[food.id] || 1;
+    const exists = cart.find(item => item.id === food.id);
+    if (exists) {
+      setCart(cart.map(item => item.id === food.id ? { ...item, qty: item.qty + qty } : item));
+    } else {
+      setCart([...cart, { ...food, qty: qty }]);
+    }
+    setQuantities(prev => ({ ...prev, [food.id]: 1 }));
+  };
+
+  const sendOrder = () => {
+    if (cart.length === 0 || !customerName) return alert("Атыңызды жазыңыз!");
+    const myNumber = "996707943434";
+    let msg = `🌟 *AYAN CAFE - ЗАКАЗ*\n👤 Кардар: ${customerName}\n📍 Дарек: ${address || '-'}\n\n`;
+    cart.forEach((item, i) => msg += `${i+1}. ${item.name} x${item.qty} = ${item.price * item.qty} сом\n`);
+    msg += `\n💰 ЖАЛПЫ: ${cart.reduce((a, b) => a + (b.price * b.qty), 0)} сом`;
+    window.open(`https://wa.me/${myNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    setCart([]); setShowSuccess(true);
+    setOrderStatus("Заказ кабыл алынды...");
+    setTimeout(() => setOrderStatus("Даярдалууда... 🔥"), 3000);
+    setTimeout(() => setOrderStatus("Жолдо кетти... 🛵"), 7000);
   };
 
   return (
-    <div className="container">
-      <h1 className="title">Кыргыз Ашканасы 🥘</h1>
+    <div className="app-container">
+      {/* СИЗ КОЙГОН ФОН УШУЛ ЖЕРДЕ ИШТЕЙТ */}
+      <div className="custom-bg" style={{ backgroundImage: `url(${backgroundImageURL})` }}></div>
+      <div className="bg-dim"></div>
       
-      <form className="add-form" onSubmit={addFood}>
-        <input 
-          className="input-field"
-          placeholder="Тамактын аты..." 
-          value={newName}
-          onChange={(e) => setNewName(e.target.value)}
-        />
-        <input 
-          className="input-field small"
-          type="number" 
-          placeholder="Баасы" 
-          value={newPrice}
-          onChange={(e) => setNewPrice(e.target.value)}
-        />
-        <button className="add-btn" type="submit">Кошуу</button>
-      </form>
+      <div className="overlay">
+        {showSuccess && (
+          <div className="modal-overlay">
+            <div className="success-modal">
+              <h2>Рахмат! 🎉</h2>
+              <p className="status-text">{orderStatus}</p>
+              <div className="bar"><div className="fill"></div></div>
+              <button onClick={() => setShowSuccess(false)}>Жабуу</button>
+            </div>
+          </div>
+        )}
 
-      <div className="food-list">
-        {foods.length === 0 ? <p className="empty-msg">Азырынча меню бош...</p> : (
-          foods.map(food => (
-            <FoodItem key={food.id} {...food} onDelete={deleteFood} />
-          ))
+        <header className="header">
+          <div className="logo-area">
+            <h1>AYAN</h1>
+            <p>Даамдын мекени</p>
+          </div>
+          <button onClick={() => setIsAdmin(!isAdmin)} className="admin-btn">
+            {isAdmin ? "МЕНЮ" : "⚙️ АДМИН"}
+          </button>
+        </header>
+
+        <main>
+          {isAdmin && (
+            <div className="admin-panel animate-in">
+              <h3>Тамак кошуу</h3>
+              <form onSubmit={addFood}>
+                <input placeholder="Аты" value={newName} onChange={e => setNewName(e.target.value)} />
+                <input placeholder="Баасы" type="number" value={newPrice} onChange={e => setNewPrice(e.target.value)} />
+                <input placeholder="Сүрөт URL" value={newImg} onChange={e => setNewImg(e.target.value)} />
+                <select value={newCat} onChange={e => setNewCat(e.target.value)}>
+                  <option>Негизги тамактар</option><option>Фастфуд</option>
+                  <option>Десерт</option><option>Суусундук</option><option>Салат</option>
+                </select>
+                <button type="submit" className="add-btn">Кошуу</button>
+              </form>
+            </div>
+          )}
+
+          <nav className="cat-nav">
+            {["Баары", "Негизги тамактар", "Фастфуд", "Десерт", "Суусундук", "Салат"].map(cat => (
+              <button key={cat} className={selectedCategory === cat ? 'active' : ''} onClick={() => setSelectedCategory(cat)}>{cat}</button>
+            ))}
+          </nav>
+
+          <div className="menu-grid">
+            {foods.filter(f => selectedCategory === "Баары" || f.category === selectedCategory).map(food => (
+              <div key={food.id} className="food-card">
+                <img src={food.img} alt="" />
+                <div className="info">
+                  <h3>{food.name}</h3>
+                  <p className="price">{food.price} сом</p>
+                  
+                  {!isAdmin && (
+                    <div className="qty-box">
+                      <button onClick={() => handleQtyChange(food.id, -1)}>−</button>
+                      <span>{quantities[food.id] || 1} шт</span>
+                      <button onClick={() => handleQtyChange(food.id, 1)}>+</button>
+                    </div>
+                  )}
+
+                  {isAdmin ? (
+                    <button onClick={() => setFoods(foods.filter(x => x.id !== food.id))} className="del-btn">Өчүрүү</button>
+                  ) : (
+                    <button onClick={() => addToCart(food)} className="buy-btn">Себетке кош</button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </main>
+
+        {!isAdmin && cart.length > 0 && (
+          <div className="checkout-bar animate-up">
+            <h3>🛒 Заказ бериңиз</h3>
+            <input placeholder="Атыңыз" value={customerName} onChange={e => setCustomerName(e.target.value)} />
+            <input placeholder="Дарек" value={address} onChange={e => setAddress(e.target.value)} />
+            <button onClick={sendOrder} className="wa-btn">Жөнөтүү: {cart.reduce((a, b) => a + (b.price * b.qty), 0)} сом</button>
+          </div>
         )}
       </div>
 
-      {/* Бул жерге CSS стилдерин түздөн-түз коштук */}
       <style>{`
-        .container { text-align: center; font-family: 'Segoe UI', sans-serif; background: #f4f7f6; min-height: 100vh; padding: 40px 20px; }
-        .title { color: #2c3e50; margin-bottom: 30px; font-size: 2.5rem; }
-        .add-form { background: white; padding: 25px; border-radius: 12px; display: inline-block; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin-bottom: 40px; }
-        .input-field { padding: 12px; margin-right: 10px; border: 2px solid #eee; border-radius: 8px; outline: none; transition: 0.3s; }
-        .input-field:focus { border-color: #3498db; }
-        .input-field.small { width: 80px; }
-        .add-btn { padding: 12px 25px; background: #2ecc71; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        .add-btn:hover { background: #27ae60; transform: translateY(-2px); }
-        .food-list { display: flex; flex-direction: column; align-items: center; gap: 15px; }
-        .food-card { background: white; width: 100%; max-width: 400px; padding: 15px 20px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; }
-        .food-card:hover { transform: scale(1.02); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
-        .food-name { font-size: 1.2rem; font-weight: 600; color: #34495e; }
-        .food-price { color: #27ae60; font-weight: bold; margin-left: 10px; }
-        .delete-btn { background: #e74c3c; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; opacity: 0.8; transition: 0.3s; }
-        .delete-btn:hover { opacity: 1; background: #c0392b; }
-        .empty-msg { color: #7f8c8d; font-style: italic; }
+        .app-container { min-height: 100vh; position: relative; font-family: 'Poppins', sans-serif; color: white; }
+        
+        .custom-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; z-index: -2; }
+        .bg-dim { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: -1; }
+
+        .overlay { padding: 15px; max-width: 1000px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 20px; }
+        .logo-area h1 { margin: 0; font-size: 2.2rem; color: #f1c40f; letter-spacing: 2px; }
+        .logo-area p { margin: 0; font-size: 0.9rem; font-style: italic; opacity: 0.8; }
+        .admin-btn { background: rgba(255,255,255,0.1); border: 1px solid #f1c40f; color: white; padding: 8px 15px; border-radius: 10px; cursor: pointer; }
+
+        .admin-panel { background: rgba(0,0,0,0.8); padding: 20px; border-radius: 20px; border: 1px solid #f1c40f; margin-bottom: 20px; }
+        .admin-panel input, select { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 10px; border: none; background: #333; color: white; box-sizing: border-box; }
+        .add-btn { width: 100%; padding: 10px; background: #27ae60; color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+
+        .cat-nav { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 20px; scrollbar-width: none; }
+        .cat-nav button { padding: 8px 18px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white; cursor: pointer; white-space: nowrap; }
+        .cat-nav button.active { background: #f1c40f; color: black; font-weight: bold; }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding-bottom: 150px; }
+        .food-card { background: rgba(255,255,255,0.1); border-radius: 25px; overflow: hidden; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .food-card img { width: 100%; height: 160px; object-fit: cover; }
+        .info { padding: 15px; text-align: center; }
+        .price { color: #2ecc71; font-size: 1.4rem; font-weight: bold; margin: 10px 0; }
+        
+        .qty-box { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .qty-box button { width: 30px; height: 30px; border-radius: 50%; border: none; background: #f1c40f; color: black; font-weight: bold; cursor: pointer; }
+        .buy-btn { width: 100%; background: #f1c40f; color: black; border: none; padding: 12px; border-radius: 15px; font-weight: bold; cursor: pointer; }
+        .del-btn { width: 100%; background: #e74c3c; border: none; padding: 10px; border-radius: 15px; color: white; cursor: pointer; }
+
+        .checkout-bar { position: fixed; bottom: 15px; right: 15px; width: 340px; background: #1c1c1c; padding: 20px; border-radius: 25px; border: 1px solid #f1c40f; box-shadow: 0 10px 40px rgba(0,0,0,0.7); z-index: 1000; }
+        .checkout-bar input { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 10px; border: none; background: #333; color: white; box-sizing: border-box; }
+        .wa-btn { width: 100%; background: #27ae60; color: white; padding: 12px; border-radius: 15px; font-weight: bold; border: none; cursor: pointer; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 2000; }
+        .success-modal { background: white; color: black; padding: 30px; border-radius: 30px; text-align: center; width: 85%; max-width: 350px; }
+        .status-text { color: #f39c12; font-weight: bold; font-size: 1.2rem; margin: 15px 0; }
+        .bar { height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+        .fill { width: 0%; height: 100%; background: #2ecc71; animation: grow 10s linear forwards; }
+        @keyframes grow { to { width: 100%; } }
+
+        @keyframes up { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .animate-up { animation: up 0.4s ease-out; }
+        @media (max-width: 600px) { .checkout-bar { width: 92%; left: 4%; bottom: 10px; } }
       `}</style>
     </div>
   );
